@@ -1,0 +1,124 @@
+:root { --sfondo:#fbf6f8; --carta:#fff; --testo:#2a1f24; --tenue:#75666c; --accento:#c2185b; --rosa:#de3b6b;
+        --bordo:#eedde4; --rosso:#c62828; --buono:#2e7d32; --giallo:#8a6d00; }
+@media (prefers-color-scheme: dark) {
+  :root { --sfondo:#171215; --carta:#21191d; --testo:#f0e6ea; --tenue:#a8959d; --accento:#f48fb1; --rosa:#de3b6b;
+          --bordo:#3a2c32; --rosso:#ef8a83; --buono:#81c784; --giallo:#e6c65c; }
+}
+* { box-sizing: border-box; }
+body { margin:0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--sfondo); color:var(--testo); }
+a { color: var(--accento); text-decoration: none; } a:hover { text-decoration: underline; }
+header { background: var(--rosa); color:#fff; padding: .5rem 1rem; display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; align-items:center; }
+header a { color:#fff; } .marchio { font-weight:700; font-size:1.1rem; } .marchio small { opacity:.85; font-weight:400; color:#fff; }
+nav { display:flex; flex-wrap:wrap; gap:.2rem .9rem; align-items:center; }
+nav a.attivo { text-decoration: underline; text-underline-offset: 4px; }
+.squadre-menu { position:relative; } .squadre-menu summary { cursor:pointer; list-style:none; }
+.squadre-menu summary::after { content:" ▾"; }
+.squadre-menu div { position:absolute; z-index:5; background:var(--carta); border:1px solid var(--bordo); border-radius:8px;
+                    padding:.4rem 0; min-width:14rem; box-shadow:0 6px 18px rgba(0,0,0,.15); }
+.squadre-menu div a { display:block; padding:.3rem .9rem; color:var(--testo); }
+main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+h1 { font-size:1.5rem; margin:.4rem 0 1rem; } h2 { font-size:1.05rem; margin:0 0 .6rem; color:var(--accento); }
+section { background:var(--carta); border:1px solid var(--bordo); border-radius:10px; padding:1rem; margin-bottom:1rem; }
+.griglia { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap:1rem; }
+.griglia section { margin:0; } .griglia .largo { grid-column: 1 / -1; }
+.due { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:1rem; }
+.scorri { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-variant-numeric: tabular-nums; }
+th, td { padding:.3rem .45rem; text-align:right; border-bottom:1px solid var(--bordo); white-space:nowrap; }
+th { color:var(--tenue); font-weight:600; font-size:.85rem; } .sx { text-align:left; }
+td.sx { white-space:normal; } .forte, tr.forte td { font-weight:700; }
+table.risultati td { border-bottom:1px solid var(--bordo); } .risultati .casa { text-align:right; width:38%; white-space:normal; }
+.risultati .fuori { text-align:left; width:38%; white-space:normal; } .risultati .ris { text-align:center; font-weight:700; min-width:4.2rem; }
+.risultati .punti, .risultati .note { color:var(--tenue); font-size:.82rem; }
+@media (max-width: 640px) { .risultati .punti, .risultati .note { display:none; } }
+.compatta .punti, .compatta .note { display:none; }
+.tabellone span { min-width:0; overflow-wrap:anywhere; }
+main { overflow-x:hidden; }
+.ruolo { display:inline-block; width:1.4rem; text-align:center; border-radius:4px; font-size:.75rem; font-weight:700; color:#fff; }
+.r1 { background:#e0a100; } .r2 { background:#2e7d32; } .r3 { background:#1565c0; } .r4 { background:#c62828; }
+.tabellino td:first-child, .rosa td:first-child { width:2rem; text-align:center; }
+tr.entrato td.sx { color:var(--accento); } tr.assente td { color:var(--tenue); text-decoration: line-through; }
+tr.ufficio td { color:var(--giallo); } tr.infortunato td { color:var(--tenue); } small { color:var(--tenue); }
+.conto { margin-top:.6rem; } .conto td:first-child { text-align:left; }
+.tabellone { display:flex; justify-content:center; gap:1rem; align-items:center; text-align:center; flex-wrap:wrap; }
+.tabellone b { font-size:2rem; color:var(--accento); } .totali, .sopra { text-align:center; color:var(--tenue); margin:.2rem 0 1rem; }
+.cambi, .note-partita { font-size:.85rem; color:var(--tenue); } .panchina { list-style:none; padding:0; margin:.4rem 0; }
+.panchina li { padding:.15rem 0; }
+details.giornata { border-top:1px solid var(--bordo); padding:.4rem 0; } details.giornata summary { cursor:pointer; font-weight:600; }
+.indice { display:flex; gap:1rem; } .premi { padding-left:1.1rem; margin:0; } .vuoto { color:var(--tenue); font-style:italic; }
+footer { text-align:center; color:var(--tenue); font-size:.8rem; padding:1.5rem; }
+
+/* pagina partita: griglia a due colonne con righe allineate (titolari, cambi, panchina, conto) */
+.partita { display:grid; grid-template-columns: 1fr 1fr; column-gap:1rem; align-items:stretch; }
+.partita .blocco { margin:0 0 .6rem; }
+.partita .cambi { font-size:.85rem; color:var(--tenue); padding:0 .4rem .6rem; }
+.partita h3 { font-size:.95rem; margin:0 0 .4rem; color:var(--tenue); }
+td.v.basso { color:var(--rosso); } td.v.alto { color:var(--buono); font-weight:600; }
+.tabellino th.bonus, .tabellino td.bonus { color:var(--tenue); font-size:.85rem; }
+tr.sv td { color:var(--tenue); }
+@media (max-width: 760px) {
+  .partita { grid-template-columns: 1fr; }
+  .partita .lato0.b1 { order:1 } .partita .lato0.b2 { order:2 } .partita .lato0.b3 { order:3 } .partita .lato0.b4 { order:4 }
+  .partita .lato1.b1 { order:5 } .partita .lato1.b2 { order:6 } .partita .lato1.b3 { order:7 } .partita .lato1.b4 { order:8 }
+  .tabellino .bonus { display:none; }
+}
+@media (max-width: 640px) { .rosa .club { display:none; } }
+/* moduli: formazione e offerte */
+.campi { display:flex; flex-wrap:wrap; gap:.8rem 1.4rem; align-items:flex-end; }
+.campi label { display:flex; flex-direction:column; gap:.2rem; font-size:.85rem; color:var(--tenue); }
+.campi label.spunta { flex-direction:row; align-items:center; }
+select, input, textarea { font:inherit; color:var(--testo); background:var(--sfondo); border:1px solid var(--bordo);
+                          border-radius:6px; padding:.35rem .5rem; }
+input.largo { min-width:16rem; } input.corto { width:5rem; } textarea { width:100%; font-family:ui-monospace, monospace; font-size:.8rem; }
+.nota { color:var(--tenue); font-size:.88rem; margin:.4rem 0; }
+.bottone { font:inherit; font-weight:600; background:var(--rosa); color:#fff; border:0; border-radius:8px; padding:.55rem 1.1rem;
+           cursor:pointer; margin-top:.6rem; }
+.bottone:disabled { opacity:.45; cursor:not-allowed; } .bottone.secondario { background:transparent; color:var(--accento); border:1px solid var(--accento); }
+button.scelta { font:inherit; font-size:.8rem; min-width:2rem; margin-left:.2rem; border:1px solid var(--bordo); border-radius:6px;
+                background:transparent; color:var(--testo); cursor:pointer; padding:.15rem .4rem; }
+button.scelta.attiva { background:var(--rosa); color:#fff; border-color:var(--rosa); }
+tr.scelto td.sx { font-weight:600; }
+.lista { padding-left:1.4rem; margin:.2rem 0 1rem; } .lista li { padding:.15rem 0; }
+.errori { color:var(--rosso); padding-left:1.1rem; font-size:.9rem; }
+.offerte td { vertical-align:middle; }
+[hidden] { display:none !important; }
+
+/* banner e loghi */
+.testata { background:#fff; border-bottom:1px solid var(--bordo); text-align:center; padding:.4rem 1rem; }
+.testata img { max-width:100%; height:auto; width:400px; display:inline-block; vertical-align:middle; }
+.logo { width:22px; height:22px; object-fit:contain; vertical-align:middle; margin-right:.35rem; }
+.logo.grande { width:64px; height:64px; margin:0 .6rem 0 0; }
+.logo.medio { width:44px; height:44px; }
+.risultati .casa .logo { margin:0 0 0 .35rem; }
+h1 .logo.grande { vertical-align:-18px; }
+.risultati .sq { display:flex; align-items:center; gap:.35rem; } .risultati .casa .sq { justify-content:flex-end; text-align:right; }
+.risultati .sq .logo { margin:0; flex:none; }
+.griglia > section { min-width:0; }
+.tabellone b { font-size:2rem; color:var(--accento); }
+.attesa { text-align:center; }
+h2 small { color:var(--tenue); font-weight:500; margin-left:.3rem; }
+@media (max-width: 640px) { .tabellino .club { display:none; } }
+.indice { flex-wrap:wrap; gap:.4rem 1rem; }
+table.statistiche td:first-child { color:var(--tenue); width:2rem; }
+@media (max-width: 640px) { table.statistiche .club { display:none; } }
+tr.cliccabile { cursor:pointer; } tr.cliccabile:hover td { background:var(--sfondo-riga, rgba(222,59,107,.08)); }
+.stato-rientro { color:var(--accento); text-decoration:underline; }
+#rientro, #esito { margin-top:1rem; }
+/* modulo formazione: avversario e presenza stimata */
+.avv { color:var(--tenue); font-size:.85rem; }
+.prob { display:inline-block; min-width:2.6rem; text-align:center; border-radius:4px; font-size:.75rem; font-weight:700; padding:0 .2rem; }
+.prob.alta { background:#d8f1df; color:#1d6b35; } .prob.media { background:#fdf0cf; color:#8a5a00; }
+.prob.bassa { background:#fbdcdc; color:#a32020; } .prob.nd { background:#eee; color:#666; }
+.fm { color:var(--tenue); font-size:.85rem; text-align:right; }
+/* modulo formazione: scelta con un tocco sulla riga */
+#rosa tr.cliccabile { -webkit-tap-highlight-color: transparent; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+#rosa tr.t td { background:rgba(46,125,50,.12); } #rosa tr.p td { background:rgba(224,161,0,.14); }
+.segno { display:inline-block; border-radius:4px; font-size:.7rem; font-weight:700; padding:0 .3rem; color:#fff; }
+.segno.t { background:#2e7d32; } .segno.p { background:#b07d00; }
+.scorre { overflow-x:auto; }
+@media (max-width: 640px) { #rosa .bottoni { display:none; } #rosa td { padding-left:.25rem; padding-right:.25rem; } }
+.due > * { min-width:0; }
+#rosa .avv { white-space:nowrap; }
+/* modulo formazione: rosa larga a sinistra, titolari e panchina stretti a destra; sotto i 900 px una colonna */
+#editor.due { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { #editor.due { grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); } }
