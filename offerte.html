@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Offerte · 2026/27</title>
+<link rel="stylesheet" href="stile.css?v=d2b83f71">
+<link rel="icon" href="favicon.ico"></head>
+<body>
+<div class="testata"><a href="index.html"><img src="banner.png" alt="Sognando Spinesi"></a></div><header>
+  <a class="marchio" href="index.html">⚽ Sognando Spinesi <small>2026/27</small></a>
+  <nav>
+    <a href="index.html" >Home</a>
+    <a href="classifiche.html" >Classifiche</a>
+    <a href="calendario.html" >Calendario</a>
+    <a href="statistiche.html" >Statistiche</a>
+    <a href="mercato.html" >Mercato</a>
+    <a href="formazione.html" >Invia formazione</a>
+    <a href="offerte.html" class="attivo">Offerte</a>
+<a href="regolamento.pdf">Regolamento</a><a href="archivio/index.html" >Archivio</a>    <details class="squadre-menu">
+      <summary>Squadre</summary>
+      <div><a href="squadre/7.html"><img class="logo " src="loghi/7.png" alt="">FC Aston Birra</a><a href="squadre/2.html"><img class="logo " src="loghi/2.png" alt="">La Puzza Giocosa</a><a href="squadre/8.html"><img class="logo " src="loghi/8.png" alt="">Patate Riso e Zozze</a><a href="squadre/1.html"><img class="logo " src="loghi/1.png" alt="">Real FantaKatenaccio</a><a href="squadre/4.html"><img class="logo " src="loghi/4.png" alt="">San Marino</a><a href="squadre/3.html"><img class="logo " src="loghi/3.png" alt="">Sith</a><a href="squadre/5.html"><img class="logo " src="loghi/5.png" alt="">Tarkus</a><a href="squadre/6.html"><img class="logo " src="loghi/6.png" alt="">The Rowentas</a></div>
+    </details>
+  </nav>
+</header>
+<main>
+<h1>Mercato a offerte</h1>
+<section id="nessuna" hidden><p class="vuoto">Nessuna sessione di mercato aperta.</p></section>
+<section id="accesso" hidden>
+  <p id="sessione" class="nota"></p>
+  <div class="campi">
+    <label>Squadra <select id="squadra"></select></label>
+    <label>Codice personale <input id="codice" type="password" autocomplete="off" maxlength="8" placeholder="8 caratteri"></label>
+    <label class="spunta"><input id="ricorda" type="checkbox"> ricorda su questo dispositivo</label>
+  </div>
+  <p id="stato-codice" class="nota"></p>
+</section>
+<section id="editor" hidden>
+  <p class="nota">Le offerte sono segrete fino alla chiusura. Ogni invio <b>sostituisce</b> tutte le offerte precedenti:
+     manda sempre la lista completa. Vince l'offerta più alta; a parità la squadra peggio classificata.
+     L'ordine è la priorità: se due offerte vinte cedono lo stesso giocatore vale quella più in alto.</p>
+  <p>Crediti: <b id="crediti"></b> · Totale offerte: <b id="totale"></b></p>
+  <datalist id="elenco-liberi"></datalist>
+  <div class="scorri"><table class="offerte" id="offerte">
+    <thead><tr><th>#</th><th class="sx">Giocatore libero</th><th>Prezzo</th><th class="sx">Cede (o infortunato)</th><th>Prestito inf.</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <button id="aggiungi" class="bottone secondario">+ Aggiungi offerta</button>
+  <ul id="errori" class="errori"></ul>
+  <button id="invia" class="bottone" disabled>Prepara l'email</button>
+</section>
+<section id="esito" hidden>
+  <h2>Ultimo passo: invia l'email</h2>
+  <p>Si è aperto il programma di posta con l'email già pronta: <b>premi Invia</b>. Se non si è aperto,
+     copia il testo qui sotto e mandalo a <span id="indirizzo"></span> con oggetto <code id="oggetto"></code>.</p>
+  <textarea id="testo" rows="7" readonly></textarea>
+  <button id="copia" class="bottone secondario">Copia il testo</button>
+</section>
+<script src="invii.js?v=c5d0fdf3"></script>
+<script>Invii.offerte();</script>
+</main>
+<footer>Aggiornato il 11/12/2026 21:02 · Sognando Spinesi Manager</footer>
+</body>
+</html>
